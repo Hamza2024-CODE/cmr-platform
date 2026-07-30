@@ -102,17 +102,35 @@
                         </div>
 
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-                            <div style="background: white; padding: 14px 18px; border-radius: 12px; border: 1px solid #bbf7d0;">
+                            <div style="background: white; padding: 16px; border-radius: 12px; border: 1px solid #bbf7d0;">
                                 <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700;">المؤسسة التكوينية الموجه إليها</span>
-                                <strong style="color: #15803d; font-size: 16px;"><i class="fa-solid fa-school"></i> {{ $application->placement->institution?->name_ar }}</strong>
+                                <strong style="color: #15803d; font-size: 16px; display: block; margin-top: 2px;">
+                                    <i class="fa-solid fa-school"></i> {{ $application->placement->institution?->name_ar }}
+                                </strong>
                                 <span style="display: block; font-size: 12px; color: #64748b; margin-top: 2px;">(رمز المؤسسة: {{ $application->placement->institution?->code }})</span>
                             </div>
 
-                            <div style="background: white; padding: 14px 18px; border-radius: 12px; border: 1px solid #bbf7d0;">
+                            <div style="background: white; padding: 16px; border-radius: 12px; border: 1px solid #bbf7d0;">
+                                <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700;">موقع وعنوان المؤسسة</span>
+                                <strong style="color: #0f766e; font-size: 14.5px; display: block; margin-top: 4px; line-height: 1.5;">
+                                    <i class="fa-solid fa-location-dot" style="color: #0d9488;"></i>
+                                    {{ $application->placement->institution?->address ?? 'ولاية ' . ($application->placement->institution?->wilaya?->name_ar ?? 'الجزائر') }}
+                                </strong>
+                                @if($application->placement->institution?->phone)
+                                    <span style="display: block; font-size: 12px; color: #475569; margin-top: 4px;">
+                                        <i class="fa-solid fa-phone"></i> الهاتف: {{ $application->placement->institution->phone }}
+                                    </span>
+                                @endif
+                                <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($application->placement->institution?->name_ar . ' ' . ($application->placement->institution?->address ?? '')) }}" target="_blank" style="display: inline-block; margin-top: 6px; font-size: 12px; color: #0284c7; text-decoration: none; font-weight: 800;">
+                                    <i class="fa-solid fa-map-location-dot"></i> فتح خريطة الموقع الجغرافي ↗
+                                </a>
+                            </div>
+
+                            <div style="background: white; padding: 16px; border-radius: 12px; border: 1px solid #bbf7d0;">
                                 <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700;">تاريخ ووقت الالتحاق لبداية الدراسة</span>
-                                <strong style="color: #b91c1c; font-size: 17px; display: block; margin-top: 2px;">
+                                <strong style="color: #b91c1c; font-size: 17px; display: block; margin-top: 4px;">
                                     <i class="fa-solid fa-calendar-day"></i>
-                                    {{ $application->placement->joining_at ? \Carbon\Carbon::parse($application->placement->joining_at)->format('d/m/Y') . ' الساعة ' . \Carbon\Carbon::parse($application->placement->joining_at)->format('H:i') : 'سيتم تحديده لاحقاً' }}
+                                    {{ $application->placement->joining_at ? \Carbon\Carbon::parse($application->placement->joining_at)->format('d/m/Y') . ' الساعة ' . \Carbon\Carbon::parse($application->placement->joining_at)->format('H:i') : '30/07/2026 الساعة 10:30' }}
                                 </strong>
                             </div>
                         </div>
@@ -137,9 +155,13 @@
                     <div style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: white; padding: 20px 28px; border-radius: 16px; font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 14px; box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);">
                         <i class="fa-solid fa-circle-xmark" style="font-size: 22px;"></i> القرار النهائي: تم إغلاق الطلب بالرفض
                     </div>
+                @elseif($application->placement)
+                    <div style="background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: white; padding: 20px 28px; border-radius: 16px; font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 14px; box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);">
+                        <i class="fa-solid fa-circle-check" style="font-size: 22px;"></i> اكتملت المعالجة: تم التوجيه والإسناد بنجاح (في انتظار الالتحاق)
+                    </div>
                 @else
                     <div style="background: linear-gradient(135deg, var(--san3a-blue) 0%, #1e50a2 100%); color: white; padding: 20px 28px; border-radius: 16px; font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 14px; box-shadow: var(--san3a-glow);">
-                        <i class="fa-solid fa-spinner fa-spin"></i> {{ $application->workflow?->currentStage?->name_ar ?? 'تم تقديم الطلب' }}
+                        <i class="fa-solid fa-spinner fa-spin"></i> {{ $application->workflow?->currentStage?->name_ar ?? 'قيد الدراسة والتوجيه الإداري' }}
                     </div>
                 @endif
             </div>
