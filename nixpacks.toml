@@ -2,14 +2,13 @@
 builder = "NIXPACKS"
 
 [phases.setup]
-nixPkgs = ["php82", "php82Extensions.pdo_mysql", "composer"]
+nixPkgs = ["php82", "php82Extensions.pdo_sqlite", "composer"]
 
 [phases.build]
 cmds = [
     "composer install --no-dev --optimize-autoloader",
-    "php artisan config:cache",
-    "php artisan route:cache",
-    "php artisan view:cache"
+    "touch database/database.sqlite",
+    "php artisan migrate --force"
 ]
 
 [start]
