@@ -37,7 +37,7 @@ Route::post('/survey/submit', [SurveyController::class, 'store'])->name('survey.
 // Guest Auth Routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', fn () => view('auth.login'))->name('login');
-    Route::post('/login', [LoginController::class, 'loginWeb'])->name('login.web');
+    Route::post('/login', [LoginController::class, 'loginWeb'])->name('login.web')->middleware('throttle:5,1');
 });
 
 // Authenticated Scoped Admin Routes
