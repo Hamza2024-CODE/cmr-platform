@@ -1,0 +1,56 @@
+{
+  "name": "منصة صنعة الرقمية - SAN3A",
+  "short_name": "منصة صنعة",
+  "description": "المنصة الوطنية للتكوين والتعليم المهنيين - تعلم صنعة واصنع مستقبلك",
+  "start_url": "/san3a/public",
+  "scope": "/san3a/public",
+  "id": "san3a-pwa-app",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/san3a/public/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/san3a/public/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/san3a/public/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/san3a/public/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/san3a/public/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "منصة صنعة - واجهة سطح المكتب"
+    },
+    {
+      "src": "/san3a/public/screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "منصة صنعة - واجهة الهاتف"
+    }
+  ]
+}
