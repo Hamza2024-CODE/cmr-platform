@@ -398,7 +398,7 @@
     </div>
 
     <!-- Bento Stats Grid -->
-    <div class="bento-stats-grid">
+    <div class="bento-stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
         <div class="bento-stat-card">
             <div class="stat-number" data-target="{{ $stats['total_wilayas'] }}">0</div>
             <div class="stat-label">ولاية</div>
@@ -408,12 +408,8 @@
             <div class="stat-label">تخصص مهني</div>
         </div>
         <div class="bento-stat-card">
-            <div class="stat-number" data-target="{{ $stats['total_available_seats'] }}">0</div>
-            <div class="stat-label">مقعد متاح</div>
-        </div>
-        <div class="bento-stat-card">
-            <div class="stat-number" data-target="{{ $stats['today_applications'] }}">0</div>
-            <div class="stat-label">التسجيلات اليوم</div>
+            <div class="stat-number" data-target="{{ $stats['total_applications'] }}">0</div>
+            <div class="stat-label">عدد التسجيلات</div>
         </div>
     </div>
 </div>

@@ -44,8 +44,7 @@ class SpecialiteService
         return [
             'total_wilayas' => Wilaya::where('active', true)->count(),
             'total_specialites' => Specialite::where('active', true)->count(),
-            'total_available_seats' => (int) InstitutionSpecialite::where('active', true)->sum('available_seats'),
-            'today_applications' => (int) \App\Models\Application::whereDate('created_at', today())->count(),
+            'total_applications' => (int) \App\Models\Application::count(),
         ];
     }
 }
