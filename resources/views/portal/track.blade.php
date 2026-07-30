@@ -96,54 +96,69 @@
                     </div>
                 @elseif($application->placement)
                     {{-- Green Accepted & Oriented Decision Card --}}
-                    <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 24px; margin-bottom: 28px; box-shadow: 0 4px 12px rgba(22, 101, 52, 0.08);">
-                        <div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; color: #166534; margin-bottom: 16px;">
-                            <i class="fa-solid fa-building-columns" style="font-size: 22px;"></i> قرار التوجيه والالتحاق بالمؤسسة التكوينية
+                    <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 18px; padding: 24px; margin-bottom: 28px; box-shadow: 0 4px 14px rgba(22, 101, 52, 0.06);">
+                        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid #dcfce7; padding-bottom: 14px;">
+                            <div style="display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 900; color: #166534;">
+                                <i class="fa-solid fa-building-columns" style="font-size: 22px;"></i> قرار التوجيه والالتحاق بالمؤسسة التكوينية
+                            </div>
+                            <span style="background: #dcfce7; color: #15803d; padding: 6px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 800;">
+                                <i class="fa-solid fa-circle-check"></i> موجه نهائياً
+                            </span>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-                            <div style="background: white; padding: 16px; border-radius: 12px; border: 1px solid #bbf7d0;">
-                                <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700;">المؤسسة التكوينية الموجه إليها</span>
-                                <strong style="color: #15803d; font-size: 16px; display: block; margin-top: 2px;">
-                                    <i class="fa-solid fa-school"></i> {{ $application->placement->institution?->name_ar }}
-                                </strong>
-                                <span style="display: block; font-size: 12px; color: #64748b; margin-top: 2px;">(رمز المؤسسة: {{ $application->placement->institution?->code }})</span>
+                        <!-- Top Main Grid (2 Balanced Equal Cards) -->
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px;">
+                            <!-- Institution Details -->
+                            <div style="background: white; padding: 18px; border-radius: 14px; border: 1px solid #bbf7d0; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px;">
+                                <div>
+                                    <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700; margin-bottom: 4px;">المؤسسة التكوينية الموجه إليها</span>
+                                    <strong style="color: #15803d; font-size: 16.5px; line-height: 1.4; display: block;">
+                                        <i class="fa-solid fa-school" style="color: #16a34a; margin-left: 4px;"></i> {{ $application->placement->institution?->name_ar }}
+                                    </strong>
+                                </div>
+                                <span style="display: block; font-size: 12px; color: #64748b; margin-top: 8px; font-weight: 600;">(رمز المؤسسة: {{ $application->placement->institution?->code }})</span>
                             </div>
 
-                            <div style="background: white; padding: 16px; border-radius: 12px; border: 1px solid #bbf7d0;">
-                                <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700;">موقع وعنوان المؤسسة</span>
-                                <strong style="color: #0f766e; font-size: 14.5px; display: block; margin-top: 4px; line-height: 1.5;">
-                                    <i class="fa-solid fa-location-dot" style="color: #0d9488;"></i>
-                                    {{ $application->placement->institution?->address ?? 'ولاية ' . ($application->placement->institution?->wilaya?->name_ar ?? 'الجزائر') }}
-                                </strong>
-                                @if($application->placement->institution?->phone)
-                                    <span style="display: block; font-size: 12px; color: #475569; margin-top: 4px;">
-                                        <i class="fa-solid fa-phone"></i> الهاتف: {{ $application->placement->institution->phone }}
-                                    </span>
-                                @endif
-                                <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($application->placement->institution?->name_ar . ' ' . ($application->placement->institution?->address ?? '')) }}" target="_blank" style="display: inline-block; margin-top: 6px; font-size: 12px; color: #0284c7; text-decoration: none; font-weight: 800;">
-                                    <i class="fa-solid fa-map-location-dot"></i> فتح خريطة الموقع الجغرافي ↗
-                                </a>
+                            <!-- Location & Address -->
+                            <div style="background: white; padding: 18px; border-radius: 14px; border: 1px solid #bbf7d0; display: flex; flex-direction: column; justify-content: space-between; min-height: 110px;">
+                                <div>
+                                    <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700; margin-bottom: 4px;">موقع وعنوان المؤسسة</span>
+                                    <strong style="color: #0f766e; font-size: 14.5px; line-height: 1.4; display: block;">
+                                        <i class="fa-solid fa-location-dot" style="color: #0d9488; margin-left: 4px;"></i>
+                                        {{ $application->placement->institution?->address ?? 'ولاية ' . ($application->placement->institution?->wilaya?->name_ar ?? 'الجزائر') }}
+                                    </strong>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; gap: 8px;">
+                                    @if($application->placement->institution?->phone)
+                                        <span style="font-size: 12px; color: #475569; font-weight: 700;">
+                                            <i class="fa-solid fa-phone"></i> {{ $application->placement->institution->phone }}
+                                        </span>
+                                    @endif
+                                    <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($application->placement->institution?->name_ar . ' ' . ($application->placement->institution?->address ?? '')) }}" target="_blank" style="font-size: 12px; color: #0284c7; text-decoration: none; font-weight: 800; background: #e0f2fe; padding: 4px 10px; border-radius: 8px;">
+                                        <i class="fa-solid fa-map-location-dot"></i> فتح الخريطة ↗
+                                    </a>
+                                </div>
                             </div>
+                        </div>
 
-                            <div style="background: white; padding: 16px; border-radius: 12px; border: 1px solid #bbf7d0;">
-                                <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700;">تاريخ ووقت الالتحاق لبداية الدراسة</span>
-                                <strong style="color: #b91c1c; font-size: 17px; display: block; margin-top: 4px;">
+                        <!-- Joining Date & Instructions Banner -->
+                        <div style="background: white; padding: 18px; border-radius: 14px; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+                            <div style="display: flex; align-items: center; gap: 14px;">
+                                <div style="background: #fee2e2; color: #dc2626; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px;">
                                     <i class="fa-solid fa-calendar-day"></i>
-                                    {{ $application->placement->joining_at ? \Carbon\Carbon::parse($application->placement->joining_at)->format('d/m/Y') . ' الساعة ' . \Carbon\Carbon::parse($application->placement->joining_at)->format('H:i') : '30/07/2026 الساعة 10:30' }}
-                                </strong>
+                                </div>
+                                <div>
+                                    <span style="color: #64748b; font-size: 12px; display: block; font-weight: 700;">تاريخ ووقت الالتحاق لبداية الدراسة</span>
+                                    <strong style="color: #b91c1c; font-size: 18px; display: block; margin-top: 2px;">
+                                        {{ $application->placement->joining_at ? \Carbon\Carbon::parse($application->placement->joining_at)->format('d/m/Y') . ' الساعة ' . \Carbon\Carbon::parse($application->placement->joining_at)->format('H:i') : '30/07/2026 الساعة 10:30' }}
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div style="flex: 1; min-width: 260px; background: #ecfdf5; padding: 10px 14px; border-radius: 10px; font-size: 13px; color: #047857; font-weight: 700; border-right: 3px solid #10b981;">
+                                <i class="fa-solid fa-info-circle"></i> {{ $application->placement->notes ?? 'يرجى الحضور شخصياً لمقر المؤسسة في التاريخ والوقت المحدد مصحوباً ببطاقة التعريف الوطنية وملف التسجيل.' }}
                             </div>
                         </div>
-
-                        @if($application->placement->notes)
-                            <div style="margin-top: 14px; background: #ecfdf5; padding: 12px 16px; border-radius: 10px; font-size: 13.5px; color: #047857; font-weight: 700;">
-                                <i class="fa-solid fa-info-circle"></i> <strong>تعليمات وملاحظات:</strong> {{ $application->placement->notes }}
-                            </div>
-                        @else
-                            <div style="margin-top: 14px; background: #ecfdf5; padding: 12px 16px; border-radius: 10px; font-size: 13.5px; color: #047857; font-weight: 700;">
-                                <i class="fa-solid fa-info-circle"></i> <strong>تنبيه هام:</strong> يرجى الحضور شخصياً لمقر المؤسسة في التاريخ والوقت المحدد مصحوباً ببطاقة التعريف الوطنية وملف التسجيل.
-                            </div>
-                        @endif
                     </div>
                 @endif
 
